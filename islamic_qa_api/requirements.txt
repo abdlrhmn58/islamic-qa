@@ -1,0 +1,28 @@
+# Web Framework
+fastapi>=0.115.0,<1.0
+uvicorn[standard]>=0.30.0,<1.0
+
+# Validation & Settings
+pydantic>=2.10.0,<3.0
+pydantic-settings>=2.6.0,<3.0
+
+# LLM SDKs
+anthropic>=0.29.0
+openai>=1.35.7
+groq>=0.9.0
+
+# Vector DB
+qdrant-client>=1.9.1
+
+# Cache & Database
+redis[asyncio]>=5.0.7
+supabase>=2.4.6
+
+# HTTP client (monitoring/webhooks)
+httpx>=0.27.0
+
+# Structured logging
+structlog>=24.2.0
+
+# Optional: error monitoring
+sentry-sdk[fastapi]>=2.5.1

@@ -1,0 +1,87 @@
+{
+  "name": "Islamic QA — Daily Digest",
+  "nodes": [
+    {
+      "id": "cron-trigger",
+      "name": "Every Day at 8am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 8 * * *" }]
+        }
+      }
+    },
+    {
+      "id": "fetch-metrics",
+      "name": "Fetch Metrics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [460, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.APP_URL }}/api/monitoring/metrics?days=7",
+        "options": {}
+      }
+    },
+    {
+      "id": "fetch-health",
+      "name": "Fetch Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [460, 460],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.APP_URL }}/api/health",
+        "options": {}
+      }
+    },
+    {
+      "id": "format-digest",
+      "name": "Format Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [680, 380],
+      "parameters": {
+        "jsCode": "const metrics = $('Fetch Metrics').first().json;\nconst health = $('Fetch Health').first().json;\n\nconst workflowLines = (metrics.byWorkflow ?? []).map(w =>\n  `  • ${w.workflow}: ${w.totalRequests} reqs, $${w.totalCostUsd.toFixed(4)}, ${w.avgDurationMs}ms avg`\n).join('\\n');\n\nconst servicesLines = Object.entries(health.services ?? {})\n  .map(([k, v]) => `  • ${k}: ${v === 'ok' ? '✅' : '❌'}`)\n  .join('\\n');\n\nconst message = [\n  `📊 *Islamic QA Daily Report* — ${new Date().toLocaleDateString('ar-EG')}`,\n  '',\n  `*Last 7 Days:*`,\n  `  • Total requests: ${metrics.totalRequests}`,\n  `  • Total cost: $${metrics.totalCostUsd}`,\n  `  • Avg duration: ${metrics.avgDurationMs}ms`,\n  '',\n  '*By Workflow:*',\n  workflowLines || '  (no data)',\n  '',\n  '*Service Health:*',\n  servicesLines,\n  '',\n  `_Generated at ${metrics.generatedAt}_`,\n].join('\\n');\n\nreturn [{ json: { message } }];"
+      }
+    },
+    {
+      "id": "send-digest",
+      "name": "Send Digest",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [900, 380],
+      "parameters": {
+        "chatId": "={{ $credentials.telegramChatId }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": { "parse_mode": "Markdown" }
+      },
+      "credentials": {
+        "telegramApi": { "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID", "name": "Telegram" }
+      }
+    }
+  ],
+  "connections": {
+    "Every Day at 8am": {
+      "main": [
+        [
+          { "node": "Fetch Metrics", "type": "main", "index": 0 },
+          { "node": "Fetch Health", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Fetch Metrics": {
+      "main": [[{ "node": "Format Digest", "type": "main", "index": 0 }]]
+    },
+    "Fetch Health": {
+      "main": [[{ "node": "Format Digest", "type": "main", "index": 0 }]]
+    },
+    "Format Digest": {
+      "main": [[{ "node": "Send Digest", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}

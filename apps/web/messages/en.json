@@ -1,0 +1,68 @@
+{
+  "nav": {
+    "home": "Home",
+    "chat": "Ask",
+    "sources": "Sources",
+    "about": "About",
+    "login": "Sign in",
+    "signup": "Sign up",
+    "logout": "Sign out"
+  },
+  "hero": {
+    "eyebrow": "AI-powered",
+    "title": "Documented Islamic Answers",
+    "subtitle": "Ask any Islamic question and receive answers grounded in Quran, Sunnah, and scholarly opinion",
+    "cta_primary": "Start Asking",
+    "cta_secondary": "View Sources"
+  },
+  "features": {
+    "title": "Why this system?",
+    "f1_title": "Verified Sources",
+    "f1_desc": "Every answer is linked to its source in Quran, Hadith, or Islamic jurisprudence",
+    "f2_title": "Madhab Comparison",
+    "f2_desc": "Browse opinions from all four major schools of thought on contested matters",
+    "f3_title": "Hadith Verification",
+    "f3_desc": "Authenticity grading for every hadith cited in the response"
+  },
+  "sources": {
+    "title": "Trusted Sources",
+    "quran": "The Holy Quran",
+    "hadith": "Sahih Bukhari, Muslim & others",
+    "fiqh": "Classical Islamic jurisprudence"
+  },
+  "chat": {
+    "placeholder": "Type your question here…",
+    "send": "Send",
+    "welcome": "In the name of Allah, the Most Gracious, the Most Merciful.\n\nWelcome. Ask me any Islamic question and I will answer with verified references.",
+    "loading": "Searching…",
+    "error_network": "A connection error occurred. Please try again.",
+    "madhab_label": "School",
+    "madhab_general": "General",
+    "madhab_hanafi": "Hanafi",
+    "madhab_maliki": "Maliki",
+    "madhab_shafii": "Shafi'i",
+    "madhab_hanbali": "Hanbali"
+  },
+  "auth": {
+    "login_title": "Sign in",
+    "signup_title": "Create an account",
+    "email": "Email",
+    "password": "Password",
+    "login_btn": "Sign in",
+    "signup_btn": "Create account",
+    "no_account": "Don't have an account?",
+    "have_account": "Already have an account?",
+    "or": "or"
+  },
+  "workflow": {
+    "fast_path": "Fast",
+    "standard_path": "Deep search",
+    "parallel_comparison": "Madhab comparison",
+    "chain_verification": "Hadith verification",
+    "refuse_path": "Blocked"
+  },
+  "footer": {
+    "disclaimer": "This system is for guidance only and does not replace consultation with qualified scholars.",
+    "rights": "All rights reserved"
+  }
+}

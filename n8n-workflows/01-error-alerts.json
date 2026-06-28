@@ -1,0 +1,84 @@
+{
+  "name": "Islamic QA — Error Alerts",
+  "nodes": [
+    {
+      "id": "webhook-trigger",
+      "name": "Receive Error",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "path": "islamic-qa-error",
+        "httpMethod": "POST",
+        "responseMode": "onReceived",
+        "responseData": "firstEntryJson"
+      },
+      "webhookId": "islamic-qa-error-webhook"
+    },
+    {
+      "id": "route-by-level",
+      "name": "Route by Level",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{ $json.level }}",
+        "rules": {
+          "rules": [
+            { "value2": "critical", "output": 0 },
+            { "value2": "error", "output": 1 }
+          ]
+        },
+        "fallbackOutput": 2
+      }
+    },
+    {
+      "id": "telegram-critical",
+      "name": "Telegram — Critical",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [680, 180],
+      "parameters": {
+        "chatId": "={{ $credentials.telegramChatId }}",
+        "text": "🚨 *CRITICAL ERROR* — Islamic QA\n\nService: `{{ $json.service }}`\nWorkflow: `{{ $json.workflow ?? 'N/A' }}`\nError: `{{ $json.errorType ?? 'Unknown' }}`\n\nMessage:\n{{ $json.message }}\n\nTime: {{ $json.timestamp }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "credentials": {
+        "telegramApi": { "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID", "name": "Telegram" }
+      }
+    },
+    {
+      "id": "telegram-error",
+      "name": "Telegram — Error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [680, 320],
+      "parameters": {
+        "chatId": "={{ $credentials.telegramChatId }}",
+        "text": "⚠️ *Error* — Islamic QA\n\nService: `{{ $json.service }}`\nWorkflow: `{{ $json.workflow ?? 'N/A' }}`\nMessage: {{ $json.message }}\n\nTime: {{ $json.timestamp }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "credentials": {
+        "telegramApi": { "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID", "name": "Telegram" }
+      }
+    }
+  ],
+  "connections": {
+    "Receive Error": {
+      "main": [[{ "node": "Route by Level", "type": "main", "index": 0 }]]
+    },
+    "Route by Level": {
+      "main": [
+        [{ "node": "Telegram — Critical", "type": "main", "index": 0 }],
+        [{ "node": "Telegram — Error", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}

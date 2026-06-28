@@ -1,0 +1,62 @@
+{
+  "name": "islamic-qa-ai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:all": "turbo run test",
+    "test:web": "turbo run test --filter=@islamic-qa/web",
+    "type-check": "turbo run type-check",
+    "clean": "turbo run clean",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
+    "process:clean": "tsx scripts/clean-data.ts",
+    "process:chunk": "tsx scripts/chunk-data.ts",
+    "process:embed": "tsx scripts/embed-data.ts",
+    "ingest:qdrant": "tsx scripts/ingest-data.ts",
+    "ingest:all": "npm run process:clean && npm run process:chunk && npm run process:embed && npm run ingest:qdrant",
+    "setup:qdrant": "tsx scripts/setup-qdrant.ts",
+    "seed:supabase": "tsx scripts/seed-supabase.ts",
+    "verify:qdrant": "tsx scripts/verify-qdrant.ts",
+    "evaluate:prompts": "tsx scripts/evaluate-prompts.ts",
+    "test:error-monitoring": "tsx scripts/test-error-monitoring.ts",
+    "fetch:tafseer": "tsx scripts/fetch-tafseer.ts",
+    "chunk:tafseer": "tsx scripts/chunk-tafseer.ts",
+    "embed:tafseer": "tsx scripts/embed-tafseer.ts",
+    "ingest:tafseer": "tsx scripts/ingest-tafseer.ts",
+    "pipeline:tafseer": "npm run chunk:tafseer && npm run embed:tafseer && npm run ingest:tafseer",
+    "fetch:seerah": "tsx scripts/fetch-seerah.ts",
+    "fetch:fatwas": "tsx scripts/fetch-fatwas.ts",
+    "chunk:new-sources": "tsx scripts/chunk-new-sources.ts",
+    "embed:new-sources": "tsx scripts/embed-new-sources.ts",
+    "ingest:new-sources": "tsx scripts/ingest-new-sources.ts",
+    "pipeline:new-sources": "npm run fetch:seerah && npm run fetch:fatwas && npm run chunk:new-sources && npm run embed:new-sources && npm run ingest:new-sources",
+    "fetch:all-sources": "npm run fetch:tafseer && npm run fetch:seerah && npm run fetch:fatwas",
+    "check:jina": "tsx scripts/check-jina-balance.ts",
+    "check:openai": "tsx scripts/check-openai.ts",
+    "reingest:all": "npm run process:embed && npm run ingest:qdrant && npm run embed:tafseer && npm run ingest:tafseer && npm run embed:new-sources && npm run ingest:new-sources"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "prettier": "^3.0.0",
+    "tsx": "^4.0.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "dependencies": {
+    "pino-pretty": "^13.1.3",
+    "redis": "^5.12.1"
+  }
+}
+

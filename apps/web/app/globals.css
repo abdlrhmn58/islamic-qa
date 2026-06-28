@@ -1,0 +1,123 @@
+/* ── Google Fonts — must come before @tailwind ────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ────────────────────────────────────────────────────────── */
+:root {
+  --base:           #0A0E0C;
+  --surface:        #0E1611;
+  --surface-raised: #11201A;
+  --c-border:       #1C2820;
+  --green:          #2BB673;
+  --green-bright:   #34D399;
+  --green-deep:     #103A2A;
+  --gold:           #D4AF37;
+  --gold-soft:      #C9A45C;
+  --ink:            #EAF2EC;
+  --ink-muted:      #8A998F;
+  --ink-faint:      #3D4F44;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  background: var(--base);
+  color: var(--ink);
+}
+
+body {
+  background: var(--base);
+  color: var(--ink);
+  font-family: "Inter", "Tajawal", system-ui, sans-serif;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+/* ── Typography ───────────────────────────────────────────────────────────── */
+.text-arabic {
+  font-family: "Tajawal", "Amiri", serif;
+  line-height: 2;
+  word-spacing: 0.05em;
+}
+.text-quran {
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+  font-size: 1.15rem;
+  line-height: 2.2;
+  direction: rtl;
+  text-align: right;
+}
+
+/* ── Gold hairline ────────────────────────────────────────────────────────── */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.4;
+}
+
+/* ── Glass surface ────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(14, 22, 17, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--c-border);
+}
+
+/* ── Chat bubbles ─────────────────────────────────────────────────────────── */
+.bubble-user {
+  background: var(--green-deep);
+  border: 1px solid var(--green);
+  color: var(--ink);
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  max-width: 78%;
+}
+.bubble-assistant {
+  background: var(--surface-raised);
+  border: 1px solid var(--c-border);
+  color: var(--ink);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  padding: 0.75rem 1rem;
+  max-width: 82%;
+}
+
+/* ── Focus ring ───────────────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+
+/* ── Prose (markdown answers) ─────────────────────────────────────────────── */
+.prose-dark p     { margin-bottom: 0.75rem; line-height: 1.8; }
+.prose-dark h3    { color: var(--gold-soft); font-weight: 600; margin: 1rem 0 0.4rem; }
+.prose-dark ul    { padding-inline-start: 1.5rem; list-style: disc; }
+.prose-dark ol    { padding-inline-start: 1.5rem; list-style: decimal; }
+.prose-dark li    { margin-bottom: 0.35rem; }
+.prose-dark strong { color: var(--green-bright); }
+.prose-dark blockquote {
+  border-inline-start: 3px solid var(--gold);
+  padding-inline-start: 1rem;
+  color: var(--ink-muted);
+  font-family: "Amiri", serif;
+  margin: 0.75rem 0;
+}
+
+/* ── Dot-bounce animation ─────────────────────────────────────────────────── */
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+  40%            { transform: scale(1);   opacity: 1;   }
+}
+@keyframes fade-in  { from { opacity: 0 }               to { opacity: 1 }               }
+@keyframes slide-up { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
+
+.animate-bounce-dot { animation: bounce-dot 1.2s ease-in-out infinite; }
+.animate-fade-in    { animation: fade-in  0.3s ease-out; }
+.animate-slide-up   { animation: slide-up 0.4s ease-out; }
