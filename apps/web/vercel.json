@@ -1,4 +1,4 @@
 {
   "buildCommand": "next build",
-  "installCommand": "npm install"
+  "installCommand": "cd ../.. && npm install"
 }
