@@ -14,6 +14,11 @@ log = structlog.get_logger()
 router = APIRouter()
 
 
+@router.get("/ping")
+async def ping() -> JSONResponse:
+    return JSONResponse(status_code=200, content={"ok": True})
+
+
 @router.get("/health")
 async def health() -> JSONResponse:
     checks: dict[str, str] = {}
